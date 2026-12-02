@@ -57,3 +57,27 @@ var customerEmailAddress = order.customer().emailAddress();
 sendReceipt(customerEmailAddress);
 recordReceiptRecipient(customerEmailAddress);
 ```
+
+## On logging
+
+- Mask any PII, secrets, passwords in log output.
+- Log judiciously at DEBUG and TRACE and only at INFO when it makes sense to always output something.
+
+## On testing
+
+- When generating dummy variables, put "dummy" (adjust for case as needed) in the variable name if it helps.
+  This includes env vars.
+
+## On refactoring
+
+- When you change existing code which contains comments, be sure to keep the comments and not lose them.
+  - Also make sure (if needed) to edit the comment so it is still accurate.
+- When renaming a file tracked by Git, preserve its history and check that Git detects the change as a rename.
+
+## On configuration
+
+- Keep actual secret values out of source code and checked-in configuration. Supply them through the project's
+  established secret mechanism.
+- Make secret settings identifiable: mark their entries as secrets in configuration comments, or place them in
+  a separate file clearly designated for secret configuration. Use references or placeholders for their values.
+- Distinguish a secret value from a path or reference to it; the reference is not necessarily secret.

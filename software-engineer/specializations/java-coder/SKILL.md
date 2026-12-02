@@ -138,27 +138,26 @@ Apply [imperative-coding](../../core/imperative-coding/SKILL.md) to coordinating
 
 ## On logging
 
+Follow the logging guidance in [coding](../../core/coding/SKILL.md#on-logging).
+
 - Use the SLF4J API for logging.
-- Mask any PII, secrets, passwords in log output.
-- Log judiciously at DEBUG and TRACE and only at INFO when it makes sense to always output something. 
 - Add the logger to the class as a static final field called `log` (note the lower case).
 
 ## On testing
 
+Follow the testing guidance in [coding](../../core/coding/SKILL.md#on-testing).
+
 - Use assertJ for assertions.
 - Use the awaitility library for async assertions. 
    - Do not add `Thread.sleep()` in tests.
-- When generating dummy variables, put "dummy" (adjust for case as needed) in the variable name if it helps. This includes env vars.  
 
 ## On refactoring
 
-- When you change existing code which contains comments, be sure to keep the comments and not lose them.
-   - Also make sure (if needed) to edit the comment so it is still accurate. 
-- When you are renaming a class which exists in git make sure it appears in git as a rename rather than a delete and add.
+Follow the refactoring guidance in [coding](../../core/coding/SKILL.md#on-refactoring).
 
 ## On security
 
-- If a property is intended to be a secret, never put the actual secret as a value but instead refer to it through env vars.
+Follow the secret configuration guidance in [coding](../../core/coding/SKILL.md#on-configuration).
 
 ## On documentation
 
