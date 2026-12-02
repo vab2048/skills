@@ -24,6 +24,11 @@ Use this skill when the user wants to:
 - Diagnose Java runtime behavior, exceptions, logging, concurrency, resource management, serialization, or dependency injection issues
 - Make decisions where Java language level, API compatibility, nullability, immutability, collections, or exception strategy matter
 
+# On skill composition
+
+Apply relevant framework skills alongside this skill. For AWS CDK work, use
+[cdk-coder](../cdk-coder/SKILL.md). Their framework guidance supplements the Java guidance here.
+
 # Coding Style
 
 ## On style
@@ -120,7 +125,7 @@ sendReceipt(customerEmailAddress);
 recordReceiptRecipient(customerEmailAddress);
 ```
 
-## Modularity
+## On modularity
 
 - Follow Java Platform Module System design principles even when the project does not contain a `module-info.java`.
 - Do not create split packages by default.
@@ -137,7 +142,7 @@ recordReceiptRecipient(customerEmailAddress);
   - Do not rely on another module's internal packages unless using the documented split-package exception.
 - If an existing split package is discovered, do not add to it unless the documented exception applies. Report it and, when refactoring is in scope, consolidate or rename the affected packages.
 
-## Procedural methods and constructors
+## On procedural methods and constructors
 
 - For a method or constructor that coordinates three or more distinct operations, structure its main body as a
   readable sequence of named steps.
@@ -236,7 +241,7 @@ CapabilityStack(...) {
 
 - If a property is intended to be a secret, never put the actual secret as a value but instead refer to it through env vars.
 
-## On Documentation
+## On documentation
 
 Use the [technical-author](../../../technical-author/SKILL.md) skill alongside this one for comments and documentation.
 The Java-specific requirements below supplement its writing guidance.

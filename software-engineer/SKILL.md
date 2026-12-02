@@ -36,6 +36,9 @@ Compose skills as needed for the implementation. Each adds guidance for its own 
 technical writing. Apply all relevant skills together—for example, Java CDK work uses `java-coder`, `cdk-coder`
 and `technical-author`. Keep each skill's detailed rules in that skill.
 
+If a relevant language or framework specialization is unavailable, follow the project's established conventions
+and tooling for that code. Apply the available skills within their areas of responsibility.
+
 ## Implement and verify
 
 Follow the established project conventions and preserve unrelated work. Keep changes within the requested scope;
