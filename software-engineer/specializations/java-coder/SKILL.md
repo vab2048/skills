@@ -6,10 +6,6 @@ description: >-
   JUnit, Mockito, packages, modules, generics, annotations, records, exceptions,
   concurrency, dependency injection, serialization, or Java build and quality
   tooling.
-license: GNU GPLv3
-metadata:
-  version: 0.0.1
-  author: vab2048
 ---
 
 # When to Use

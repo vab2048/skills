@@ -25,6 +25,9 @@ work that remains within the agreed scope.
 
 Read and apply these skills before their part of the implementation:
 
+- **Shared coding:** Use [coding](core/coding/SKILL.md) for implementation across languages.
+- **Imperative coding:** Use [imperative-coding](core/imperative-coding/SKILL.md) when coordinating sequential
+  operations or side effects.
 - **Technical writing:** Always use [technical-author](../technical-author/SKILL.md) for names, comments,
   documentation and explanations. Add detail where it helps the reader understand or use the implementation.
 - **Java:** Use [java-coder](specializations/java-coder/SKILL.md) when implementing, testing or changing Java code
