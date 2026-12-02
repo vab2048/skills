@@ -1,67 +1,123 @@
 ---
 name: buffered-review
 description: >-
-  Use when the user asks to buffer proposed edits or review and approve changes before applying them,
-  including requests to flush an existing approval buffer.
+  Use when the user asks to review changes one at a time, scrutinize already-applied changes with a fine-tooth
+  comb, buffer proposed edits for approval, or flush an existing approval buffer.
 ---
-
 # Buffered Review
 
-Record approved edits without changing files until the user asks you to apply them. This is buffered
-review: approval adds an edit to the buffer; a request to apply or “flush” it changes the files.
-Use this workflow only when agreed for the task. An ordinary request to edit a file does not start a buffer.
+Review changes with the user one at a time, either inspecting changes already made to files or proposing edits
+before applying them. Explain each change, record the user's decision and automatically present the next item.
 
-## Read the current file before each edit
+Maintain a buffer of proposed edits in the conversation. Record the exact diff for each approved edit in the buffer
+rather than editing files after each approval. Flushing writes approved edits to files.
 
-Files may change outside the session. Refresh the exact file immediately before editing. If a proposal
-is based on older text, reconcile it with the current version and preserve unrelated edits. Follow the
-user's latest explicit direction when it replaces earlier approved wording; approval is not a reason to
-restore wording they have since revised.
+Apply buffered edits or revert existing changes only when the user asks you to do so. Use this workflow only when
+explicitly requested. Ordinary editing or code-review requests do not start a buffered review.
 
-Preserve crafted comments, diagrams and reference material in the correct place. During a product
-migration, keep terminology-only changes separate from behavior changes when requested. For an authorized
-behavior change, update diagrams to describe it rather than deleting them. Preserve historical product
-names; when historical clarification is in scope, add a useful note or ADR link.
+## Establish the review
 
-## Make proposals easy to inspect
+Identify the files or changes to review and the versions to compare from the conversation. When continuing a review,
+use its existing list of items, recorded decisions and buffered edits. Ask only about details that remain unclear.
 
-Show one small, coherent proposal at a time when reviewing incrementally. Put freshly verified line
-numbers above each diff; keep fake line numbers out of code. Use word-level changes when the user wants
-to inspect a small wording change within a long line.
+Establish whether the review starts with existing changes, proposed edits or both:
 
-When the user asks only to reorganize text, change its placement or formatting while preserving its
-wording and detail. Rewrite it only if the user also requests wording changes. Keep intentionally aligned
-bullets and deliberate long-line exceptions. Apply the target's agreed width rather than wrapping mechanically.
+- **Reviewing existing changes:** Record the before and after versions so decisions refer to the exact change
+  shown. Include all changes within the agreed scope, even apparently correct changes: modified, new, deleted and
+  renamed files. When comparing the Git working tree with `HEAD`, include staged and unstaged changes and new files
+  only within the agreed review scope. If a file also contains unrelated changes, review only the relevant parts, making
+  it clear that unrelated changes have been skipped. Without Git, use saved versions or supplied diffs.
+- **Proposing edits:** Read the current files and identify the intended outcome. Ideas may enter the buffer before
+  an exact diff is available, but concrete proposals are still needed before the user can approve them.
 
-## Maintain an approval buffer when requested
+Build a queue: a list of changes to present one at a time. Group related changes and separate unrelated ones, even
+within one diff. Include every change within scope, not just suspected problems, and update the queue as proposals
+are added. Add corrections arising from a review of existing changes to the same buffer.
 
-For each proposal, record the file and text to change, the proposed or approved replacement, and whether
-it is awaiting approval, approved for later application or already applied. Record verification results
-separately; approval does not mean a file has changed or that a check has passed.
+## Review loop
 
-| Event in an established buffered review      | Action                                                                                                                                                     |
-|----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| User approves or says to buffer a proposal   | Record it without changing the file; show the next pending proposal automatically.                                                                         |
-| User revises a proposal                      | Update the proposal with the user's revision. Mark it approved if the reply approves that wording; otherwise keep it pending.                              |
-| User says “flush”                            | Refresh the affected files and apply only approved buffered changes.                                                                                       |
-| Current text conflicts with approved wording | Preserve the user's newer edits; resolve the changed proposal before applying it.                                                                          |
-| User says “commit”                           | Interpret the word in context; it does not necessarily authorize a Git commit. Create a Git commit only when the user's instruction clearly refers to Git. |
+1. **Explain the change.** Show what changed, why it matters and the supporting evidence. Distinguish observed
+   behavior from assumptions. Show an existing diff separately from its proposed correction so the user can
+   distinguish changes already made from edits awaiting approval.
+2. **Show the diff with its location.** Put the filename, freshly checked line numbers and their file version above
+   the diff; keep line numbers out of the code. Show word-level changes when requested. If earlier text is missing,
+   an idea is not concrete or the change cannot be shown as a text diff, show what is available and explain what
+   cannot be inspected.
+3. **Record the user's decision.** Follow Decisions and records. Clarify ambiguous replies before recording
+   approval. If an earlier approval cannot be recovered, ask the user about that item rather than reconstructing
+   it.
+4. **Present the next item.** After recording a decision, continue without waiting for "next". Keep deferred items
+   visible in the queue while reviewing other items, rather than repeatedly asking about them.
 
-“Yes, do that” can mean buffer the proposal when that is the established review mode. Outside that mode,
-use the current task's ordinary edit authorization. Keep the buffer and stopping point intact across
-turns; the user should not have to request the next proposal repeatedly.
+Read the latest file and propose edits against that version, even when reviewing older versions. For requests that
+only reorganize text, preserve wording and procedural detail. Keep intentional alignment, agreed line widths and
+long-line exceptions.
 
-## Apply and report precisely
+## Decisions and records
 
-Make coherent changes within the requested scope: a sentence correction needs a small diff, while an
-authorized generalization pass can revise several related sections. Verify that the diff contains the
-intended changes and preserves unrelated text. Keep code behavior changes within the task's scope and
-run checks appropriate to those changes.
+Keep these records in the conversation unless the user requests another location:
 
-Creating or applying text does not authorize committing, amending, pushing or publishing. A baseline
-commit made to inspect later diffs is not permission to amend it. When a Git commit is requested, follow the
-repository convention; this user has favored conventional subjects and “as part of” a migration over
-“in preparation for.” Describe the substantive change.
+- **Review items (`R1`, `R2`, etc.):** Record the file, exact change, version and status: awaiting review, accepted
+  as shown, correction agreed, needs revision or deferred. Link any proposed correction.
+- **Buffered edits/proposals (`P1`, `P2`, etc.):** Record the file, section or function, exact diff (original and
+  replacement), proposal version, dependencies and status: pending approval, approved, applied, already present or
+  withdrawn.
+- **Verification:** Record checks and results separately from user decisions and file changes. Approval does not
+  mean checks passed.
 
-Keep confirmations short. State what was applied and its verification status; “Applied; not committed”
-is enough when that answers the question. Avoid a generic end summary that repeats the entire diff.
+When a proposal itself is being reviewed, use its `P` identifier in the queue without a separate `R` record. Store
+its exact diff once in the buffer and leave unknown details unspecified.
+
+### Reviewing changes already in a file
+
+- When the user agrees to keep a change, record acceptance without changing the file.
+- When the user objects, record their concern and propose a correction or reversal. Leave the file unchanged until
+  the user asks you to apply an edit.
+- When the user approves a correction, mark the original review item "correction agreed". If that correction is
+  later withdrawn or replaced by an unapproved proposal, mark the original item as needing a decision again. If the
+  user instead agrees to keep the existing change, record acceptance.
+
+### Reviewing proposed edits
+
+- If an idea has been added to the buffer without an exact diff, prepare the diff and obtain the user’s approval
+  before including it in a flush.
+- When the user approves a proposed diff, mark it approved in the buffer. Write the approved change to the file
+  only when the user asks you to flush or apply it.
+- If the user specifies an exact revision, mark that version approved. If they ask to see a revision, present it
+  for approval. The revised proposal replaces the earlier version. Keep a record of which earlier versions were
+  approved. The revised proposal needs its own approval, either through the user specifying the exact revision or
+  approving the revised diff.
+
+### Deferring or withdrawing edits
+
+- Keep deferred review items outstanding until the user resolves them.
+- Exclude withdrawn proposals from flushing.
+- If an edit has already been applied, preserve its application history and propose a separate edit to reverse it.
+
+## Apply, resume and finish
+
+Read [flushing-and-resuming.md](references/flushing-and-resuming.md) before applying edits, when files change
+during review or when resuming. It explains how to flush edits and preserve review progress.
+
+Finish the review when every change within the agreed scope has been inspected and resolved by the user's
+decisions, including agreed corrections. Deferred items and unresolved revisions remain outstanding. Decisions can
+be complete while approved corrections await flushing.
+
+Report these outcomes separately:
+
+- Which review items are resolved and which remain outstanding.
+- Which approved edits have been applied and which remain in the buffer.
+- Which checks ran and whether they passed. A failed check does not undo an edit already written.
+
+Keep confirmations brief.
+
+## Git actions
+
+Interpret "commit" from the conversation: it may mean applying the buffer rather than creating a Git commit. Ask
+only if intent remains unclear.
+
+Obtain authorization for the Git operation itself. Reviewing, approving or applying edits, or approving a commit
+message, does not authorize a Git commit, amend, push or publication.
+
+Follow repository conventions and the authorized file scope. Report whether you applied edits to files or created a
+Git commit.
