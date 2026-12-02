@@ -238,24 +238,12 @@ CapabilityStack(...) {
 
 ## On Documentation
 
-These rules apply to comments in all Java code. The examples illustrate the principles; use terminology from the
-application's own domain.
+Use the [technical-author](../../../technical-author/SKILL.md) skill alongside this one for comments and documentation.
+The Java-specific requirements below supplement its writing guidance.
 
 - Add Javadoc to classes and public methods explaining their purpose or intent.
   - Omit comments for simple getters and setters.
 - Add a method-level comment to a non-public method when its purpose is not apparent from its name and signature.
-- Write for a reader who can inspect the surrounding code but has no conversation history. State the purpose or outcome
-  using concrete domain nouns and precise verbs.
-- When describing an interaction or permission, identify the actor, the operations, and the objects involved. Include
-  the source, destination, or scope when it determines what is read, changed, created, or permitted.
-- Replace vague labels with the specific information they stand for. For example, write "read the source bucket name
-  from SSM Parameter Store" instead of "read configuration", and "start, check, and stop builds" instead of "control
-  builds". Use terminology established in the codebase.
-- Keep each comment focused on its purpose. Include details that explain behaviour, scope, constraints, or reasoning;
-  leave syntax and mechanical implementation details in the code. Match the detail to the subject: a permission summary
-  may need several concrete operations, while a stack summary may need only one sentence describing its responsibility.
-- Before finishing, review each added or changed comment. Replace wording that leaves the reader asking "which object?",
-  "which operation?", or "whose resource?". Verify the explanation against the code.
 
 Example from AWS infrastructure code: make the runner's permissions and their scope explicit. The same principle applies
 to interactions and permissions in other domains.

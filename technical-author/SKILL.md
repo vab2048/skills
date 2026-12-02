@@ -28,14 +28,16 @@ product names, commands, filenames and deployment choices are illustrations rath
 ## Write the explanation
 
 1. **Lead with the responsibility or outcome.** State what the document explains or the code does before supporting
-   detail. Name generated output, its format, contents and subsequent use where relevant. Prefer declarative
-   responsibility comments such as Creates, Writes or Returns, following established API documentation conventions.
+   detail. Use concrete domain nouns and precise verbs. Name generated output, its format, contents and subsequent
+   use where relevant. Prefer declarative responsibility comments such as Creates, Writes or Returns, following
+   established API documentation conventions.
    Usage instructions can be imperative.
 
 2. **Make the nouns precise.** Distinguish a resource from its name or ID, a file from its path or contents, and a
-   secret from a reference to it. Use consistent domain terms in prose and identifiers. Resolve abstractions such
-   as configuration or identity into actual values, operations and resources. Pair an ambiguous concept with its
-   filename, such as configuration (`config.yml`). Name the argument, parameter, environment variable or
+   secret from a reference to it. Use terminology established in the codebase or project consistently in prose and
+   identifiers. Resolve abstractions such as configuration or identity into actual values, operations and resources.
+   Pair an ambiguous concept with its filename, such as configuration (`config.yml`). Name the argument, parameter,
+   environment variable or
    configuration key supplying an input.
 
 3. **Explain causally.** Identify the actor, operation, input source, transformation, destination and reason where
@@ -121,9 +123,9 @@ where it supports the claim.
 
 ## Review before delivery
 
-Read the result without the conversation. Can the reader identify who does what, which resource or value is
-involved, where it comes from and why the consequence follows? Resolve gaps needed to understand or act on the
-explanation. Introduce examples and alternatives before using them.
+Read the result without the conversation. Can the reader identify who does what, which operation is performed,
+which resource or value is involved, whose resource it is, where inputs come from and why the consequence follows?
+Resolve gaps needed to understand or act on the explanation. Introduce examples and alternatives before using them.
 
 Check names, commands, diagrams and comments together. Preserve useful mechanics and procedural detail; name
 settings instead of relying on fragile references such as "above".
