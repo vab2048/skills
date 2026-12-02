@@ -106,6 +106,8 @@ For document structure, diagrams or setting annotations, read the
   explanation, use an ordered summary with matching `Step N:` comments. Preserve that alignment when established or
   requested; short functions usually need no numbering. When implementation changes are in scope, purpose-named
   helpers can separate orchestration from construction, validation, transformation or persistence.
+  For comments describing permissions or access boundaries, read the
+  [permission examples](references/permissions-and-scope.md).
 
 ## Ground the claims
 

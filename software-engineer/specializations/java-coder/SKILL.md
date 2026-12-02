@@ -168,23 +168,6 @@ The Java-specific requirements below supplement its writing guidance.
   - Omit comments for simple getters and setters.
 - Add a method-level comment to a non-public method when its purpose is not apparent from its name and signature.
 
-Example from AWS infrastructure code: make the runner's permissions and their scope explicit. The same principle applies
-to interactions and permissions in other domains.
-
-Before:
-
-```java
-/// Creates an IAM user with source-upload, configuration-read, build-control, and log-read permissions.
-```
-
-After:
-
-```java
-/// Creates an IAM user for a CI/CD runner to upload repository ZIPs to the shared S3 bucket, read the bucket name and
-/// assigned CodeBuild project name from SSM Parameter Store, start, check, and stop builds in that project, and read
-/// build output from its CloudWatch log group.
-```
-
 ## On Spring Boot and Spring Framework usage
 
 - Create strongly typed `@ConfigurationProperties` when needed and inject the types rather than using raw `@Value()` annotations on fields.
