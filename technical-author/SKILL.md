@@ -1,9 +1,7 @@
 ---
 name: technical-author
 description: >-
-  Use when writing or revising technical documentation or code and configuration comments in the user's
-  established style, including ADRs, experiment reports, READMEs, runbooks, and script documentation;
-  especially when explanations feel cryptic, fluffy, disconnected, or unclear to someone arriving cold.
+  Use when writing or revising technical documentation, comments or explanations in the user's established style.
 ---
 
 # Technical Author
@@ -28,14 +26,16 @@ product names, commands, filenames and deployment choices are illustrations rath
 ## Write the explanation
 
 1. **Lead with the responsibility or outcome.** State what the document explains or the code does before supporting
-   detail. Name generated output, its format, contents and subsequent use where relevant. Prefer declarative
-   responsibility comments such as Creates, Writes or Returns, following established API documentation conventions.
+   detail. Use concrete domain nouns and precise verbs. Name generated output, its format, contents and subsequent
+   use where relevant. Prefer declarative responsibility comments such as Creates, Writes or Returns, following
+   established API documentation conventions.
    Usage instructions can be imperative.
 
 2. **Make the nouns precise.** Distinguish a resource from its name or ID, a file from its path or contents, and a
-   secret from a reference to it. Use consistent domain terms in prose and identifiers. Resolve abstractions such
-   as configuration or identity into actual values, operations and resources. Pair an ambiguous concept with its
-   filename, such as configuration (`config.yml`). Name the argument, parameter, environment variable or
+   secret from a reference to it. Use terminology established in the codebase or project consistently in prose and
+   identifiers. Resolve abstractions such as configuration or identity into actual values, operations and resources.
+   Pair an ambiguous concept with its filename, such as configuration (`config.yml`). Name the argument, parameter,
+   environment variable or
    configuration key supplying an input.
 
 3. **Explain causally.** Identify the actor, operation, input source, transformation, destination and reason where
@@ -82,7 +82,7 @@ For document structure, diagrams or setting annotations, read the
 - **File and module introductions:** Explain responsibility, relevant inputs and outputs, and how execution begins
   where applicable. Put essential usage constraints first. Explain how related components exchange information.
   An ordered summary can clarify processing stages, retained state and repeated execution. Read the
-  [introduction example](references/introductions-and-execution.md#responsibility-outputs-and-lifecycle) before
+  [introduction example](references/introductions-and-execution.md#example-1-responsibility-outputs-and-lifecycle) before
   drafting.
 
 - **Configuration:** Explain purpose and interactions beside the settings. Preserve and update useful diagrams and
@@ -93,7 +93,7 @@ For document structure, diagrams or setting annotations, read the
   State prerequisites as completed conditions. Explain triggers, what executes the work, where it runs, observable
   output and failures. Use bullets for distinct topics and link operational steps after making the file
   understandable on its own. Read the
-  [execution example](references/introductions-and-execution.md#prerequisites-and-execution) before drafting;
+  [execution example](references/introductions-and-execution.md#example-2-prerequisites-and-execution) before drafting;
   its headings are not mandatory elsewhere.
 
 - **Code comments:** State relevant inputs, side effects, outputs, failures and limits. Explain where inputs come
@@ -104,6 +104,8 @@ For document structure, diagrams or setting annotations, read the
   explanation, use an ordered summary with matching `Step N:` comments. Preserve that alignment when established or
   requested; short functions usually need no numbering. When implementation changes are in scope, purpose-named
   helpers can separate orchestration from construction, validation, transformation or persistence.
+  For comments describing permissions or access boundaries, read the
+  [permission examples](references/permissions-and-scope.md).
 
 ## Ground the claims
 
@@ -121,9 +123,9 @@ where it supports the claim.
 
 ## Review before delivery
 
-Read the result without the conversation. Can the reader identify who does what, which resource or value is
-involved, where it comes from and why the consequence follows? Resolve gaps needed to understand or act on the
-explanation. Introduce examples and alternatives before using them.
+Read the result without the conversation. Can the reader identify who does what, which operation is performed,
+which resource or value is involved, whose resource it is, where inputs come from and why the consequence follows?
+Resolve gaps needed to understand or act on the explanation. Introduce examples and alternatives before using them.
 
 Check names, commands, diagrams and comments together. Preserve useful mechanics and procedural detail; name
 settings instead of relying on fragile references such as "above".

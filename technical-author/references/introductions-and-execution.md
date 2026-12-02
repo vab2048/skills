@@ -1,11 +1,20 @@
+---
+description: >-
+  Read when introducing a component or procedure. Shows how to explain responsibility, inputs, outputs,
+  prerequisites and execution lifecycle.
+---
+
 # Introductions and execution
 
-## Responsibility, outputs and lifecycle
+Introductions establish what a component does, how execution begins and what it produces. Separate required setup
+from runtime behavior so readers can understand both before following operational instructions.
+
+## Example 1: Responsibility, outputs and lifecycle
 
 Both examples show an introductory comment at the top of a file, class or module.
 Python docstring syntax is used for illustration; the writing principles apply across languages.
 
-Before, an anemic introduction:
+Before:
 
 ```python
 """Prepares worker configuration."""
@@ -42,7 +51,7 @@ Pair concepts with filenames and distinguish a file, its format, contents and pa
 | `output`          | `outputFilePath`           |
 | `saveCredentials` | `writeRegistrationJson`    |
 
-## Prerequisites and execution
+## Example 2: Prerequisites and execution
 
 Before:
 

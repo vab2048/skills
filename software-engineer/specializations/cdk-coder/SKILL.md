@@ -9,6 +9,15 @@ description: AWS CDK infrastructure authoring, refactoring, debugging, and deplo
 
 Use this skill to make targeted changes to AWS CDK applications without breaking the existing app shape. Preserve the repo's language, construct style, naming, environment configuration, and test approach.
 
+## Compose with other skills
+
+Apply the relevant language skills alongside this skill. For Java CDK work, use
+[java-coder](../java-coder/SKILL.md). In a mixed-language change, apply each language skill to the code it covers.
+
+Use [technical-author](../../../technical-author/SKILL.md) for names, comments, documentation and explanations.
+These skills are additive: this skill supplies CDK guidance, language skills supply language guidance, and
+technical-author supplies writing guidance. Keep detailed rules in the skill responsible for them.
+
 ## Workflow
 
 1. Inspect the CDK entrypoint and project metadata first.
@@ -62,8 +71,10 @@ Use this skill to make targeted changes to AWS CDK applications without breaking
 
 ## Prompting the user
 
-- Always ask about retention policies on resources which appear in the synthesized output. 
-   - Should the resource exist beyond the lifecycle of the stack if the stack is destroyed? e.g. a log group.
+- Establish whether affected resources should survive stack deletion or replacement, and configure their removal
+  policies accordingly. Ask when this decision is unresolved; use an already agreed policy without asking again.
+- Distinguish resource removal policies from data retention settings. For example, a log group's removal policy
+  determines whether the group survives stack deletion, while log retention determines how long events are kept.
 - Always make it clear when a resource being created will not actually be managed by the stack at all. 
    - For example when using `Code.fromAsset()` for a lambda - the CDK bootstrap s3 bucket will host that JAR - not the 
      lambda CDK stack.

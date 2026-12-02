@@ -6,10 +6,6 @@ description: >-
   JUnit, Mockito, packages, modules, generics, annotations, records, exceptions,
   concurrency, dependency injection, serialization, or Java build and quality
   tooling.
-license: GNU GPLv3
-metadata:
-  version: 0.0.1
-  author: vab2048
 ---
 
 # When to Use
@@ -24,6 +20,13 @@ Use this skill when the user wants to:
 - Diagnose Java runtime behavior, exceptions, logging, concurrency, resource management, serialization, or dependency injection issues
 - Make decisions where Java language level, API compatibility, nullability, immutability, collections, or exception strategy matter
 
+# On skill composition
+
+Apply [coding](../../core/coding/SKILL.md) alongside this skill for shared coding principles.
+
+Apply relevant framework skills alongside this skill. For AWS CDK work, use
+[cdk-coder](../cdk-coder/SKILL.md). Their framework guidance supplements the Java guidance here.
+
 # Coding Style
 
 ## On style
@@ -33,9 +36,6 @@ Use this skill when the user wants to:
 - Never return null from a method. If a sign of absense is needed, return an `Optional`.
 - Do not create interfaces when there will only be a single implementation.
    - If other implementation(s) are required for tests then use mocking rather than creating the interface.
-- Prefer immutability over mutability.
-   - Mutability for loop variables and other obvious use cases is perfectly acceptable.
-   - Mutability which improves readability, is acceptable. If this is done put a comment explaining why.
 - JDK9+: 
    - Use the `.of()` factory method for creating immutable collections rather than using `Collections.unmodifiable<>`
       - Specifically for Maps do not use `Map.of()` but use `Map.ofEntries()` instead. 
@@ -75,52 +75,13 @@ Use this skill when the user wants to:
 
 ## On naming
 
-These rules apply to all Java code. The examples illustrate naming decisions; choose names from the application's own
-domain.
+Follow the naming guidance in [coding](../../core/coding/SKILL.md#on-naming).
 
-- Name variables, fields, record components, and methods after the concepts they represent. Include the role or
-  relationship that distinguishes them from other concepts used together. For example, `billingAddress` and
-  `deliveryAddress` identify different roles of an address;
-  `buildProjectUser` identifies the user associated with a build project.
-- Distinguish an object from its identifier, name, contents, or a resource that stores those values. For example,
-  `customer` and `customerId` represent different things. Similarly, `buildProject` is a project resource,
-  `buildProjectName` is its name, and `buildProjectSsmParameter` is the SSM parameter that stores that name.
-- Use established domain terminology. For example, `logGroup` identifies a CloudWatch log group, while `logs` suggests
-  log entries or output. Include service or resource terms when they identify what the object represents, rather than
-  mechanically appending its Java type.
-- Keep names concise where the enclosing context already identifies the role. For example,
-  `BuildProjectResources.project()` and `.logGroup()` are clear within that type. Where build and deploy resources are
-  used together, distinguish them with names such as `buildProject` and `deployProject`.
-- Introduce a meaningfully named local when repeated nested access obscures the value being used. Preserve behaviour:
-  a local is appropriate when the value can be read once and reused; retain separate evaluations when their timing or
-  side effects matter.
-  - TODO: When the project's Java version and enabled language features support enhanced local variable declarations
-    (JEP draft 8357464), favour record patterns that bind the required components directly to meaningful names and avoid
-    repeated accessor chains.
-- Name methods after their operation or outcome. When callers need to distinguish operations for different domain roles,
-  include that distinction in the method names. For example, `createTriggerUserForBuildProject` and
-  `createTriggerUserForDeployProject` distinguish the project each user will access.
-- Use consistent domain terms in identifiers and comments.
+- TODO: When the project's Java version and enabled language features support enhanced local variable declarations
+  (JEP draft 8357464), favour record patterns that bind the required components directly to meaningful names and avoid
+  repeated accessor chains.
 
-Example: naming a repeatedly accessed value in an order-processing application, where the customer's email address
-remains unchanged during these calls.
-
-Before:
-
-```java
-sendReceipt(order.customer().emailAddress());
-recordReceiptRecipient(order.customer().emailAddress());
-```
-
-After:
-
-```java
-var customerEmailAddress = order.customer().emailAddress();
-sendReceipt(customerEmailAddress);
-recordReceiptRecipient(customerEmailAddress);
-```
-
-## Modularity
+## On modularity
 
 - Follow Java Platform Module System design principles even when the project does not contain a `module-info.java`.
 - Do not create split packages by default.
@@ -137,53 +98,12 @@ recordReceiptRecipient(customerEmailAddress);
   - Do not rely on another module's internal packages unless using the documented split-package exception.
 - If an existing split package is discovered, do not add to it unless the documented exception applies. Report it and, when refactoring is in scope, consolidate or rename the affected packages.
 
-## Procedural methods and constructors
+## On procedural methods and constructors
 
-- For a method or constructor that coordinates three or more distinct operations, structure its main body as a
-  readable sequence of named steps.
-- Keep the coordinating method at the orchestration level.
-  - Extract detailed construction, transformation, validation, or persistence logic into purpose-named private
-    methods when this makes the sequence easier to understand (or package-private if it makes sense to have tests).
-  - Name extracted methods after the outcome they produce, such as `createDomainIdentity()` or
-    `publishConnectionOutputs()`.
-- Add method-level Javadoc that:
-  - States the overall outcome.
-  - Lists the steps in execution order.
-  - Identifies important side effects, resources created, and lifecycle boundaries.
-- Add an inline `Step N:` comment immediately before each corresponding section.
-  - Explain the purpose or reason for the step, not merely what the syntax does.
-  - Keep its terminology and ordering consistent with the method-level Javadoc.
-- Make important hidden side effects explicit near the call that causes them.
-  - For example, if a builder call implicitly creates several infrastructure resources, document their number and
-    types.
-- Preserve existing comments and update them when refactoring changes a step's responsibility or ordering.
-- Do not use numbered steps for simple methods, ordinary getters, small calculations, or self-explanatory control
-  flow.
+Apply [imperative-coding](../../core/imperative-coding/SKILL.md) to coordinating methods and constructors.
 
-Example:
-
-```java
-/// Provisions the capability in four steps:
-///
-/// 1. Validate and resolve its external dependencies.
-/// 2. Create the primary resource and its automatically managed supporting resources.
-/// 3. Create supporting resources that require an explicit policy.
-/// 4. Publish non-secret outputs for consumers.
-CapabilityStack(...) {
-    // Step 1: Resolve externally owned dependencies before defining managed resources.
-    DependencyReferences references = resolveDependencies(properties);
-
-    // Step 2: Create the primary resource and its automatically generated supporting resources.
-    PrimaryResource resource = createPrimaryResource(references, properties);
-
-    // Step 3: Add the explicit policy that the primary construct cannot infer.
-    createPolicyResource(references, properties);
-
-    // Step 4: Publish the stable, non-secret values consumers need.
-    publishOutputs(resource, properties);
-}
-```
-
+- Use method-level Javadoc for the orchestration summary.
+- Keep extracted helper methods private, or package-private when needed for tests.
 
 ## On dates and times
 
@@ -214,65 +134,35 @@ CapabilityStack(...) {
 
 ## On logging
 
+Follow the logging guidance in [coding](../../core/coding/SKILL.md#on-logging).
+
 - Use the SLF4J API for logging.
-- Mask any PII, secrets, passwords in log output.
-- Log judiciously at DEBUG and TRACE and only at INFO when it makes sense to always output something. 
 - Add the logger to the class as a static final field called `log` (note the lower case).
 
 ## On testing
 
+Follow the testing guidance in [coding](../../core/coding/SKILL.md#on-testing).
+
 - Use assertJ for assertions.
 - Use the awaitility library for async assertions. 
    - Do not add `Thread.sleep()` in tests.
-- When generating dummy variables, put "dummy" (adjust for case as needed) in the variable name if it helps. This includes env vars.  
 
 ## On refactoring
 
-- When you change existing code which contains comments, be sure to keep the comments and not lose them.
-   - Also make sure (if needed) to edit the comment so it is still accurate. 
-- When you are renaming a class which exists in git make sure it appears in git as a rename rather than a delete and add.
+Follow the refactoring guidance in [coding](../../core/coding/SKILL.md#on-refactoring).
 
 ## On security
 
-- If a property is intended to be a secret, never put the actual secret as a value but instead refer to it through env vars.
+Follow the secret configuration guidance in [coding](../../core/coding/SKILL.md#on-configuration).
 
-## On Documentation
+## On documentation
 
-These rules apply to comments in all Java code. The examples illustrate the principles; use terminology from the
-application's own domain.
+Use the [technical-author](../../../technical-author/SKILL.md) skill alongside this one for comments and documentation.
+The Java-specific requirements below supplement its writing guidance.
 
 - Add Javadoc to classes and public methods explaining their purpose or intent.
   - Omit comments for simple getters and setters.
 - Add a method-level comment to a non-public method when its purpose is not apparent from its name and signature.
-- Write for a reader who can inspect the surrounding code but has no conversation history. State the purpose or outcome
-  using concrete domain nouns and precise verbs.
-- When describing an interaction or permission, identify the actor, the operations, and the objects involved. Include
-  the source, destination, or scope when it determines what is read, changed, created, or permitted.
-- Replace vague labels with the specific information they stand for. For example, write "read the source bucket name
-  from SSM Parameter Store" instead of "read configuration", and "start, check, and stop builds" instead of "control
-  builds". Use terminology established in the codebase.
-- Keep each comment focused on its purpose. Include details that explain behaviour, scope, constraints, or reasoning;
-  leave syntax and mechanical implementation details in the code. Match the detail to the subject: a permission summary
-  may need several concrete operations, while a stack summary may need only one sentence describing its responsibility.
-- Before finishing, review each added or changed comment. Replace wording that leaves the reader asking "which object?",
-  "which operation?", or "whose resource?". Verify the explanation against the code.
-
-Example from AWS infrastructure code: make the runner's permissions and their scope explicit. The same principle applies
-to interactions and permissions in other domains.
-
-Before:
-
-```java
-/// Creates an IAM user with source-upload, configuration-read, build-control, and log-read permissions.
-```
-
-After:
-
-```java
-/// Creates an IAM user for a CI/CD runner to upload repository ZIPs to the shared S3 bucket, read the bucket name and
-/// assigned CodeBuild project name from SSM Parameter Store, start, check, and stop builds in that project, and read
-/// build output from its CloudWatch log group.
-```
 
 ## On Spring Boot and Spring Framework usage
 
