@@ -1,7 +1,7 @@
 ---
 description: >-
-  Read when documenting permissions or access boundaries. Shows how to replace compressed permission labels
-  with explicit operations, resources and scope.
+  Read when explaining permissions or access boundaries. Shows how to identify permitted operations,
+  affected resources and scope.
 ---
 
 # Permissions and scope

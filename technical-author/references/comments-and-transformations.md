@@ -1,14 +1,18 @@
+---
+description: >-
+  Read when writing code comments. Shows how to explain behavior and reasoning, place supporting detail
+  and make failures and limits clear.
+---
+
 # Code comments and transformations
-
-The examples use Bash, Python and Java syntax for illustration; the writing principles apply across languages.
-
-## Value transformations and comment placement
 
 Explain where a value comes from, how it changes and where it goes. Put the function's responsibility and limits in
 its introductory comment, and explain unfamiliar mechanics beside the operation that performs them. The examples
 below show how to divide that explanation.
 
-### Following a value through a transformation
+The examples use Bash, Python and Java syntax for illustration; the writing principles apply across languages.
+
+## Example 1: Following a value through a transformation
 
 Before:
 
@@ -37,7 +41,7 @@ Immediately beside the transformation:
 Follow the value from source to representation and destination, identifying input channels separately. Use
 explicit syntax when it clarifies the explanation; preserve behavior when expanding shorthand.
 
-### Separating responsibility from mechanics
+## Example 2: Separating responsibility from mechanics
 
 Method header comment:
 
@@ -70,6 +74,8 @@ security boundary. Keep deployment invariants beside the configuration they expl
 
 Explain syntax and calculations when they answer a reader's question about behavior, security or a requirement.
 
+### Example 3: Reporting errors through a separate output channel
+
 ```bash
 # Reports an error separately from stdout, which the caller may capture as the worker UUID.
 fail() {
@@ -83,6 +89,8 @@ fail() {
 
 Explain which operation stops on failure and how the failure reaches its caller.
 
+### Example 4: Explaining rounding behavior and precision limits
+
 ```java
 // Round invoice amounts to two decimal places using `HALF_EVEN`.
 // When a value lies exactly halfway between two results, choose the one whose last retained digit is even:
@@ -91,6 +99,8 @@ Explain which operation stops on failure and how the failure reaches its caller.
 // This rounds the supplied decimal; it does not repair precision already lost through floating-point conversion.
 return amount.setScale(2, RoundingMode.HALF_EVEN);
 ```
+
+### Example 5: Explaining a generated value's format
 
 A short helper gives a format requirement and its rationale a home:
 
@@ -104,7 +114,7 @@ def generate_worker_token():
     return secrets.token_hex(20)
 ```
 
-## Validation and error messages
+## Example 6: Explaining validation failures and limits
 
 Each error identifies the input, problem and remedy:
 

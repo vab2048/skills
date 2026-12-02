@@ -1,4 +1,13 @@
-# Document structure examples
+---
+description: >-
+  Read when choosing or adapting the structure of technical documentation. Covers organization, navigation
+  and embedded illustrations.
+---
+
+# Document structures
+
+Choose a structure that answers the reader's questions and fits the local template. The patterns below are
+options for particular documents, rather than a format to impose everywhere.
 
 - **Questions:** Put top-level `Q:` and `A:` at the same indentation. Supporting questions can have sub-bullets
   with answers beneath them, without repeated Q/A labels.

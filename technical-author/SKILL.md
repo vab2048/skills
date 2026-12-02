@@ -1,9 +1,7 @@
 ---
 name: technical-author
 description: >-
-  Use when writing or revising technical documentation or code and configuration comments in the user's
-  established style, including ADRs, experiment reports, READMEs, runbooks, and script documentation;
-  especially when explanations feel cryptic, fluffy, disconnected, or unclear to someone arriving cold.
+  Use when writing or revising technical documentation, comments or explanations in the user's established style.
 ---
 
 # Technical Author
@@ -84,7 +82,7 @@ For document structure, diagrams or setting annotations, read the
 - **File and module introductions:** Explain responsibility, relevant inputs and outputs, and how execution begins
   where applicable. Put essential usage constraints first. Explain how related components exchange information.
   An ordered summary can clarify processing stages, retained state and repeated execution. Read the
-  [introduction example](references/introductions-and-execution.md#responsibility-outputs-and-lifecycle) before
+  [introduction example](references/introductions-and-execution.md#example-1-responsibility-outputs-and-lifecycle) before
   drafting.
 
 - **Configuration:** Explain purpose and interactions beside the settings. Preserve and update useful diagrams and
@@ -95,7 +93,7 @@ For document structure, diagrams or setting annotations, read the
   State prerequisites as completed conditions. Explain triggers, what executes the work, where it runs, observable
   output and failures. Use bullets for distinct topics and link operational steps after making the file
   understandable on its own. Read the
-  [execution example](references/introductions-and-execution.md#prerequisites-and-execution) before drafting;
+  [execution example](references/introductions-and-execution.md#example-2-prerequisites-and-execution) before drafting;
   its headings are not mandatory elsewhere.
 
 - **Code comments:** State relevant inputs, side effects, outputs, failures and limits. Explain where inputs come
