@@ -26,6 +26,8 @@ Use this skill when the user wants to:
 
 # On skill composition
 
+Apply [coding](../../core/coding/SKILL.md) alongside this skill for shared coding principles.
+
 Apply relevant framework skills alongside this skill. For AWS CDK work, use
 [cdk-coder](../cdk-coder/SKILL.md). Their framework guidance supplements the Java guidance here.
 
@@ -38,9 +40,6 @@ Apply relevant framework skills alongside this skill. For AWS CDK work, use
 - Never return null from a method. If a sign of absense is needed, return an `Optional`.
 - Do not create interfaces when there will only be a single implementation.
    - If other implementation(s) are required for tests then use mocking rather than creating the interface.
-- Prefer immutability over mutability.
-   - Mutability for loop variables and other obvious use cases is perfectly acceptable.
-   - Mutability which improves readability, is acceptable. If this is done put a comment explaining why.
 - JDK9+: 
    - Use the `.of()` factory method for creating immutable collections rather than using `Collections.unmodifiable<>`
       - Specifically for Maps do not use `Map.of()` but use `Map.ofEntries()` instead. 
@@ -80,50 +79,11 @@ Apply relevant framework skills alongside this skill. For AWS CDK work, use
 
 ## On naming
 
-These rules apply to all Java code. The examples illustrate naming decisions; choose names from the application's own
-domain.
+Follow the naming guidance in [coding](../../core/coding/SKILL.md#on-naming).
 
-- Name variables, fields, record components, and methods after the concepts they represent. Include the role or
-  relationship that distinguishes them from other concepts used together. For example, `billingAddress` and
-  `deliveryAddress` identify different roles of an address;
-  `buildProjectUser` identifies the user associated with a build project.
-- Distinguish an object from its identifier, name, contents, or a resource that stores those values. For example,
-  `customer` and `customerId` represent different things. Similarly, `buildProject` is a project resource,
-  `buildProjectName` is its name, and `buildProjectSsmParameter` is the SSM parameter that stores that name.
-- Use established domain terminology. For example, `logGroup` identifies a CloudWatch log group, while `logs` suggests
-  log entries or output. Include service or resource terms when they identify what the object represents, rather than
-  mechanically appending its Java type.
-- Keep names concise where the enclosing context already identifies the role. For example,
-  `BuildProjectResources.project()` and `.logGroup()` are clear within that type. Where build and deploy resources are
-  used together, distinguish them with names such as `buildProject` and `deployProject`.
-- Introduce a meaningfully named local when repeated nested access obscures the value being used. Preserve behaviour:
-  a local is appropriate when the value can be read once and reused; retain separate evaluations when their timing or
-  side effects matter.
-  - TODO: When the project's Java version and enabled language features support enhanced local variable declarations
-    (JEP draft 8357464), favour record patterns that bind the required components directly to meaningful names and avoid
-    repeated accessor chains.
-- Name methods after their operation or outcome. When callers need to distinguish operations for different domain roles,
-  include that distinction in the method names. For example, `createTriggerUserForBuildProject` and
-  `createTriggerUserForDeployProject` distinguish the project each user will access.
-- Use consistent domain terms in identifiers and comments.
-
-Example: naming a repeatedly accessed value in an order-processing application, where the customer's email address
-remains unchanged during these calls.
-
-Before:
-
-```java
-sendReceipt(order.customer().emailAddress());
-recordReceiptRecipient(order.customer().emailAddress());
-```
-
-After:
-
-```java
-var customerEmailAddress = order.customer().emailAddress();
-sendReceipt(customerEmailAddress);
-recordReceiptRecipient(customerEmailAddress);
-```
+- TODO: When the project's Java version and enabled language features support enhanced local variable declarations
+  (JEP draft 8357464), favour record patterns that bind the required components directly to meaningful names and avoid
+  repeated accessor chains.
 
 ## On modularity
 
