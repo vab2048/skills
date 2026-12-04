@@ -6,19 +6,42 @@ description: >-
 
 # Document structures
 
-Choose a structure that answers the reader's questions and fits the local template. The patterns below are
-options for particular documents, rather than a format to impose everywhere.
+Use these patterns when they fit the reader's questions and the local template.
 
-- **Questions:** Put top-level `Q:` and `A:` at the same indentation. Supporting questions can have sub-bullets
-  with answers beneath them, without repeated Q/A labels.
-- **Experiments:** Link achieved/conclusion sub-bullets under goals to case-study headings. Link workflow filenames
-  individually as nested bullets beneath experiment entries.
-- **Decisions:** Use an ordered one-line index and nearby `Discussion:` or `Decision:` sections when following a
-  Decisions/Discussions arrangement.
-- **Procedures:** Preserve the complete procedure and useful warnings under how in a what/why/how conversion. Use
-  plain labels and language-tagged command fences, with no blank line after the opening fence.
-- **Diagrams:** Fence ASCII diagrams and key trees. Keep embedded diagrams and fences inside the source language's
-  comment syntax, preserving indentation. Use longer enclosing fences when the contents contain triple backticks.
-- **Configuration keys:** Distinguish names that identify entries from settings that control behavior. Preserve
-  names and explain settings beside them at matching indentation.
-- **Phases:** When following `Phase 1/4 (4 Steps): ...`, restart ordered numbering per phase.
+## On questions
+
+- Put top-level `Q:` and `A:` at the same indentation.
+- Put supporting questions in sub-bullets, with answers beneath them and no repeated Q/A labels.
+
+## On experiments
+
+- Under each goal, link its conclusion or achieved outcome to the corresponding case-study heading.
+- Link workflow filenames individually as nested bullets beneath experiment entries.
+
+## On decisions
+
+- When following a Decisions/Discussions structure:
+  - Use an ordered index with one line per entry.
+  - Place the detailed `Discussion:` or `Decision:` sections nearby.
+
+## On procedures
+
+- When reorganizing instructions into what/why/how sections, keep the complete procedure and useful warnings
+  under how.
+- Use plain section labels.
+- Format commands as code blocks using the document format's syntax, identifying the command language where supported.
+  - For example, in Markdown, open the block with three backticks followed by `bash` or `java`, and close it
+    with three backticks.
+  - Start with the command itself, without a blank line at the beginning of the block.
+
+## On diagrams
+
+- Format ASCII diagrams and text-based trees as preformatted blocks so spacing is preserved.
+- When embedding diagrams or code examples in comments, use the source language's comment syntax and preserve
+  indentation.
+- When a Markdown code block contains triple backticks, use a longer enclosing fence so the inner backticks
+  do not close the outer block.
+
+## On configuration keys
+
+- Preserve the names and explain settings beside them at matching indentation.
