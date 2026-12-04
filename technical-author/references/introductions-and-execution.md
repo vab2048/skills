@@ -6,13 +6,18 @@ description: >-
 
 # Introductions and execution
 
-Introductions establish what a component does, how execution begins and what it produces. Separate required setup
-from runtime behavior so readers can understand both before following operational instructions.
+Use these examples to explain what a component or procedure does, what it needs and what happens when it runs.
+
+The code comments use Python docstring syntax for illustration; the writing principles apply across languages.
+
+## On introductions
+
+- Explain responsibility, relevant inputs and outputs, and how execution begins.
+- Separate required setup from runtime behavior so readers understand both before following operational steps.
 
 ## Example 1: Responsibility, outputs and lifecycle
 
-Both examples show an introductory comment at the top of a file, class or module.
-Python docstring syntax is used for illustration; the writing principles apply across languages.
+These comments appear at the top of a file, class or module.
 
 Before:
 
@@ -23,7 +28,8 @@ Before:
 After, at the same location:
 
 ```python
-"""Writes the worker configuration (`worker-config.yml`) and token-only file (`worker-token`) to persistent storage.
+"""Writes the worker configuration (`worker-config.yml`) and token-only file (`worker-token`)
+to persistent storage.
 
 NOT INTENDED FOR DIRECT EXECUTION.
 `WorkerBootstrap` calls `prepare_worker(...)` on the worker machine before starting the worker process.
@@ -41,9 +47,13 @@ Processing:
 """
 ```
 
-The introduction names responsibility, caller, execution location, outputs and the companion component's export.
-The ordered summary distinguishes retained state from regenerated files and identifies failure behavior.
-Pair concepts with filenames and distinguish a file, its format, contents and path:
+- Name the responsibility, caller, execution location and outputs.
+- Explain what other components supply and how this component uses it.
+- Use an ordered summary when it helps the reader follow the sequence of operations.
+  - Include important details such as what is reused, recreated or happens on failure where relevant.
+- Make vague descriptions concrete by naming the thing they refer to.
+  - For example, replace "prepares the configuration" with "writes the worker configuration (`worker-config.yml`)".
+- When describing files, distinguish the file itself, its format, its contents and its path.
 
 | Ambiguous name    | More precise name          |
 |-------------------|----------------------------|
@@ -80,6 +90,16 @@ Execution:
 See `monthly-report-runbook.md` for submission commands, output checks and recovery steps.
 ```
 
-State prerequisites as completed conditions, then explain triggers, routing, execution location, observable
-results and failures. Connect configuration syntax to behavior. A runbook link complements the local explanation;
-section names and ownership wording should fit the document.
+- In a prerequisites section, describe what must already be true before the procedure begins.
+  - For example, write "The reporting worker has been started" rather than "Start the reporting worker".
+- Explain what starts the work, where it runs, what the reader can observe and what happens if it fails.
+  - For example, explain that a schedule submits the report request, the reporting worker processes it, and a
+    failed conversion leaves the previous report unchanged.
+- Explain how relevant configuration determines what happens during execution.
+  - For example, explain that `queue: reports` routes the request to the reporting worker.
+- Include the context needed to understand the procedure before linking to detailed operational instructions.
+  - For example, explain what generates the report and where it is written; link to the runbook for submission
+    commands and recovery steps.
+- Choose headings and descriptions of who performs the work to suit the system being documented.
+  - For example, use "Prerequisites" and "Execution" where helpful, and name the reporting worker as the component
+    performing the work.
