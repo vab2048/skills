@@ -6,20 +6,23 @@ description: >-
 ---
 # Buffered Review
 
-Use this skill to work through changes with the user in manageable pieces. Review changes already made to files,
-proposed edits, or both, while keeping track of what the user has accepted and what still needs attention.
+Use this skill to inspect changes already made to files, review proposed edits, or do both with the user.
+The buffer records proposals, the user's choices and the exact edits approved for writing to files.
 
 The review follows this flow:
 
-1. Show and explain one coherent change within the agreed scope, including its exact diff.
-2. Discuss it with the user, who can accept an existing change, approve a proposed edit, request revisions or
-   defer the decision.
-3. Keep proposals and the user's choices in a buffer in this chat. Approval records the agreed edit without
-   writing it to the file.
-4. Present the next change automatically and repeat.
+1. Identify the files and changes within scope and organize them into a queue of coherent review items.
+2. Show and explain each item's diff, keeping changes already made separate from any proposed correction.
+3. Discuss the item with the user, who can accept an existing change, approve a proposed edit, request revisions
+   or defer the decision. Acceptance keeps an existing change; approval records an exact edit without writing it.
+4. Record the user's choices in this chat. Once the item is resolved or deferred, present the next item
+   automatically, keeping deferred items in the queue for later review.
 
-When the user asks to flush, write the requested approved edits to files and keep the remaining proposals buffered.
-Flushing can happen at any point; it does not end the review or discard its progress.
+When the user asks to flush, reread the current files, write the requested approved edits and check the result.
+Report what was applied and what remains buffered. Flushing can happen at any point without ending the review
+or discarding its progress.
+
+The review is complete when every item within scope has been resolved. Approved edits may still await flushing.
 
 # Review Setup
 

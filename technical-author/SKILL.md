@@ -6,7 +6,24 @@ description: >-
 
 # Technical Author
 
-Use this skill to make technical writing understandable on its own, with the context and detail readers need.
+Use this skill to write and revise technical documentation, comments and explanations that readers can understand
+on their own. Provide the context, reasoning and practical detail the intended reader needs to follow the subject
+and use the information.
+
+The writing follows this flow:
+
+1. Understand the subject and the reader's needs. Read the current text, relevant sources and this skill's
+   applicable examples in `references/`.
+2. Organize the explanation around the reader's questions. Lead with the purpose or outcome, and introduce
+   context and unfamiliar ideas before relying on them.
+3. Make the explanation concrete. Name what performs the work, explain how it produces the result and why
+   decisions or consequences follow. Include mechanics, examples and instructions where they help understanding.
+4. Refine the wording and structure while preserving useful explanations, procedural detail and approved wording.
+   Remove unnecessary words and repetition while retaining the information readers need.
+5. Check that the result stands alone, uses terminology consistently and makes claims supported by evidence.
+   Resolve gaps that would otherwise leave readers guessing.
+
+Follow the document's established conventions and adapt the depth of explanation to its audience and purpose.
 
 # Writing Context
 
@@ -33,6 +50,7 @@ Use this skill to make technical writing understandable on its own, with the con
 - Write for a reader with no conversation history.
 - Lead with the responsibility or outcome: state what the document explains or the code does before supporting
   detail.
+  - For example: "Explains how to restore the reporting database from a backup and check the restored records."
 - Explain how and why it works, and what its limits mean in practice.
 - Name generated output, its format, contents and subsequent use where relevant.
 - Prefer declarative responsibility comments such as Creates, Writes or Returns.
@@ -46,6 +64,8 @@ Use this skill to make technical writing understandable on its own, with the con
 - Explain terms unfamiliar to the intended reader when first used.
 - Distinguish resources from their names or IDs, files from their paths or contents, and secrets from references
   to them.
+  - For example: "`credentialsJsonFilePath` points to the JSON file containing the authentication token. The
+    `FilePath` suffix makes clear that the value is a file's location, avoiding confusion with its contents."
 - Resolve abstractions such as configuration or identity into actual values, operations and resources.
   - Pair an ambiguous concept with its filename, such as configuration (`config.yml`).
 - Name the argument, parameter, environment variable or configuration key supplying an input.
@@ -56,8 +76,10 @@ Use this skill to make technical writing understandable on its own, with the con
   needed.
 - Introduce the problem before the solution, and examples and alternatives before using them.
 - When explaining code or configuration, show how the system interprets it and what happens as a result.
+  - For example: "With `retry_delay_seconds: 10`, the worker waits ten seconds before retrying a failed request."
 - When explaining a transformation, show its input, interpretation context and output.
   - For a relative path, include both the relative input and base directory.
+  - For example: "Expanding `${DATA_DIR}/report.csv` with `DATA_DIR=/srv/data` produces `/srv/data/report.csv`."
 - Explain consequences concretely and why they follow.
   - Name services to operate, repeated work or secrets that could still be disclosed instead of
     "additional overhead".
@@ -111,6 +133,8 @@ Use this skill to make technical writing understandable on its own, with the con
 
 - Separate required setup from runtime behavior when both need explaining.
 - State prerequisites as completed conditions.
+  - For example: "The database has been created and the application account has permission to connect." or
+    "The reporting worker is running and subscribed to the `reports` queue."
 - Explain triggers, what executes the work, where it runs, observable output and failures.
 - Use bullets for distinct topics.
 - Make the file understandable on its own before linking to detailed operational steps.
@@ -162,7 +186,9 @@ Use this skill to make technical writing understandable on its own, with the con
 - Use a helper's introductory comment to explain what it does, reads or changes, and its important limits.
 - Place unfamiliar mechanics beside the operation.
   - Explain the implementation details that account for the behavior being described.
-    - For example, show how information passes between components and what happens to it along the way.
+    - For example, beside `openssl rand -hex 20` in a shell script: "Generates 20 random bytes, each encoded as two 
+      hexadecimal characters, to meet Forgejo's 40-character token requirement." This makes it clear
+      why it is there (like making clear why a magic number is used).
 
 ## On coordinating functions
 
@@ -189,6 +215,8 @@ Use this skill to make technical writing understandable on its own, with the con
   - Explain how they relate to the current system where needed.
 - Explain workarounds by describing the problem they address, why they are needed and their effect.
   - Include version-specific evidence where it supports the claim.
+  - For example: "The importer treats blank amounts as zero. We reject blank amounts before import so missing
+    values are not recorded as zero."
 
 ## On review
 
